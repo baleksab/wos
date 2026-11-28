@@ -1,0 +1,11 @@
+{
+  "Common": {
+    "skipToContent": "Pređi na sadržaj",
+    "lastUpdated": "Poslednje ažuriranje"
+  },
+  "Navigation": {
+    "mainLabel": "Glavna navigacija",
+    "openMenu": "Otvori meni",
+    "closeMenu": "Zatvori meni"
+  }
+}

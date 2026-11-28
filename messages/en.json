@@ -1,0 +1,11 @@
+{
+  "Common": {
+    "skipToContent": "Skip to content",
+    "lastUpdated": "Last updated"
+  },
+  "Navigation": {
+    "mainLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  }
+}

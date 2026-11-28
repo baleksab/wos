@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Design tokens: colors, fonts, tracking and sizes come from here, not from one-off values. */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-muted: #525252;
+  --color-accent: #1d4ed8;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
