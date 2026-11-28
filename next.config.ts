@@ -11,6 +11,13 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   images: {
+    // Steam and FACEIT avatars.
+    remotePatterns: [
+      { protocol: "https", hostname: "avatars.steamstatic.com" },
+      { protocol: "https", hostname: "avatars.fastly.steamstatic.com" },
+      { protocol: "https", hostname: "avatars.akamai.steamstatic.com" },
+      { protocol: "https", hostname: "distribution.faceit-cdn.net" },
+    ],
     localPatterns: [
       {
         pathname: "/api/media/file/**",

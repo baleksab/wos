@@ -1,0 +1,75 @@
+{
+  "platforms": {
+    "faceit": {
+      "latestGameFinishedAt": "2026-11-27T00:00:00.000Z",
+      "totalGames": 133,
+      "totalHours": 63,
+      "nickname": "ZareGoci",
+      "bannedAt": null,
+      "badges": [],
+      "accountCreatedAt": "2026-09-24T00:00:00.000Z",
+      "latestElo": 946
+    },
+    "matchmaking": {
+      "latestGameFinishedAt": "2026-11-27T00:00:00.000Z",
+      "totalGames": 2508,
+      "totalHours": 1708,
+      "accountCreatedAt": "2019-09-15T00:00:00.000Z",
+      "accountLevel": 10,
+      "bannedAt": null,
+      "isPrivate": false
+    }
+  },
+  "ranks": [
+    {
+      "mapName": "cs_office",
+      "dataSource": "matchmaking_competitive",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.000Z",
+      "latest": 7,
+      "max": 9
+    },
+    {
+      "mapName": "de_mirage",
+      "dataSource": "matchmaking_competitive",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.001Z",
+      "latest": 7,
+      "max": 7
+    },
+    {
+      "mapName": "de_dust2",
+      "dataSource": "matchmaking_competitive",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.002Z",
+      "latest": 6,
+      "max": 6
+    },
+    {
+      "mapName": "de_inferno",
+      "dataSource": "matchmaking_competitive",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.003Z",
+      "latest": 6,
+      "max": 6
+    },
+    {
+      "mapName": "de_cache",
+      "dataSource": "matchmaking_competitive",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.004Z",
+      "latest": 5,
+      "max": 6
+    },
+    {
+      "mapName": null,
+      "dataSource": "matchmaking",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.005Z",
+      "latest": 7530,
+      "max": 9670
+    },
+    {
+      "mapName": null,
+      "dataSource": "faceit",
+      "latestGameFinishedAt": "1970-01-01T00:00:00.006Z",
+      "latest": 4,
+      "max": 4
+    }
+  ],
+  "recentPartySizes": { "five": 1, "one": 0, "two": 29 }
+}

@@ -9,6 +9,7 @@ Instructions for working on this project.
 - Tailwind CSS v4 (always use Tailwind for styling: utility classes in markup, tokens in `globals.css`, no custom CSS files or inline styles)
 - `next-intl` for strictly typed translations (English `en` is the main language without a URL prefix, Serbian `sr-Latn` lives under `/sr-Latn`)
 
+- RetroUI for components (neobrutalist, Base UI + Tailwind, copied into `src/components/retroui/`, so they are edited like our own code). Component classes use the tokens from `globals.css`.
 - Payload CMS with MongoDB: all site content (texts, images, alt texts, SEO data, business data) is edited in the admin panel and read straight from Payload with the local API (`getPayload`, through the getters in `src/lib/cms.ts`). Editors can change content only, not the layout and not the list of pages.
 - Always the latest stable Payload together with the latest stable Next.js version it supports.
 - Node.js version is pinned in `.nvmrc` (`v24.22.3`). Run `nvm use` before anything else.
@@ -27,8 +28,9 @@ Concrete commands, folder structure and versions are described in `ARCHITECTURE.
 
 - No hardcoded user-facing strings in the frontend. Site content (everything an editor may want to change) lives in Payload globals. Only interface microcopy that is not content (skip link, `aria-label`s, the "last updated" label) lives in `messages/<locale>.json` and is read through `next-intl` (routing and config in `src/i18n/`, `src/proxy.ts` handles locale detection, types come from `messages/en.json` through `src/global.d.ts`, so unknown keys fail `tsc`). Every key must exist in both `en.json` and `sr-Latn.json`. Frontend routes live under `src/app/(frontend)/[locale]/`.
 - The Payload admin supports `en` (fallback) and the built-in `rs-latin` translations (`i18n` in `src/payload.config.ts`).
-- Content for a new page or section is added as a Payload global with fixed fields, never as a free-form block that lets editors change the layout. Every new global uses `createPageGlobal` so it gets drafts, the live preview and revalidation.
+- Content for a new page or section is added as a Payload global with fixed fields, never as a free-form block that lets editors change the layout. Every new global uses `createPageGlobal` (`src/globals/createPageGlobal.ts`) so it gets drafts, the live preview and revalidation.
 - Every new image gets its `alt` from the media document, never from a hardcoded string.
+- Data computed by the sync (verdict, shame index, badges, stats, match scores) is read-only for editors and is only written by `syncPlayer`. Match data is never invented or hardcoded: it comes from the real providers.
 
 ## Web quality requirements (strict)
 
