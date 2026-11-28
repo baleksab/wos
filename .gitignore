@@ -47,6 +47,4 @@ test-results/
 
 # Override global gitignore: always commit these
 !CLAUDE.md
-!.claude/
 !.claude/plans/
-!.claude/plans/**
