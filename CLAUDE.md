@@ -52,6 +52,6 @@ Every page and component must be SEO-friendly, accessible and compliant with web
 ## Git
 
 - A Husky pre-commit hook runs `pnpm format:check` and then `pnpm lint`. Never bypass it with `--no-verify`.
-- Commit messages follow the template in `.gitmessage`.
+- Commit messages follow the template in `.gitmessage` (set automatically by `pnpm install`). Contributor workflow is in `CONTRIBUTING.md`.
 - PR descriptions follow the template in `.github/pull_request_template.md`.
 - Ignore the global gitignore for `CLAUDE.md` and `.claude/plans/` in this repo. They are always committed here. The repo `.gitignore` re-includes them, and if anything still blocks them, use `git add -f`.

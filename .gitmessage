@@ -1,0 +1,8 @@
+# <type>: <short summary in imperative mood, max 72 chars>
+#
+# Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore
+#
+# Body (optional): explain WHAT and WHY, not HOW. Wrap at 72 chars.
+# Leave a blank line between the subject and the body.
+#
+# Footer (optional): Closes #123
