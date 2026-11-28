@@ -18,7 +18,8 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "prepare": "husky && git config commit.template .gitmessage"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "3.94.2",
@@ -41,6 +42,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
+    "husky": "^9.1.7",
     "jsdom": "28.0.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
