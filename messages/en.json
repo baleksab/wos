@@ -1,11 +1,88 @@
 {
   "Common": {
     "skipToContent": "Skip to content",
-    "lastUpdated": "Last updated"
+    "lastUpdated": "Last updated",
+    "language": "Language",
+    "backToWall": "Back to the wall"
   },
   "Navigation": {
     "mainLabel": "Main navigation",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "home": "Home",
+    "wall": "The wall",
+    "switchTo": "Switch language to {language}"
+  },
+  "Footer": {
+    "label": "Site footer",
+    "adminLink": "Editor login"
+  },
+  "Wall": {
+    "filterLabel": "Filter by verdict",
+    "filterAll": "All",
+    "shameIndex": "Shame index",
+    "worstScore": "Worst score",
+    "exhibitCount": "Exhibits",
+    "openCase": "Open case file",
+    "topBadge": "Top crime",
+    "noPlayers": "No players here yet."
+  },
+  "Case": {
+    "caseFile": "Case file",
+    "chargeSheet": "Charge sheet",
+    "shameIndex": "Shame index",
+    "outOf": "out of 100",
+    "exhibit": "Exhibit {letter}",
+    "shameScore": "Shame score",
+    "why": "Why this is shameful",
+    "badges": "Crimes on record",
+    "trend": "Shame trend",
+    "exhibits": "Evidence",
+    "profiles": "Profiles",
+    "steam": "Steam",
+    "leetify": "Leetify",
+    "faceit": "FACEIT",
+    "lastSynced": "Last synced",
+    "matchesAnalysed": "Matches analysed",
+    "never": "Never",
+    "bans": "Bans",
+    "vacBan": "VAC ban",
+    "gameBan": "Game ban",
+    "noBans": "Clean",
+    "kd": "K/D",
+    "adr": "ADR",
+    "kills": "Kills",
+    "deaths": "Deaths",
+    "rounds": "Rounds",
+    "map": "Map",
+    "played": "Played",
+    "result": "Result",
+    "win": "Win",
+    "loss": "Loss",
+    "draw": "Draw",
+    "sources": "Data sources",
+    "trendRising": "Getting worse: the last 10 matches score {value} points higher than the 10 before.",
+    "trendFalling": "Getting better: the last 10 matches score {value} points lower than the 10 before.",
+    "trendFlat": "No clear trend yet.",
+    "trendAlt": "Shame score of the last {count} matches, oldest to newest",
+    "sourceStatus": "{provider}: {status}"
+  },
+  "Status": {
+    "ok": "OK",
+    "not-found": "Not found",
+    "private": "Private",
+    "rate-limited": "Rate limited",
+    "error": "Error",
+    "none": "Not synced yet"
+  },
+  "Signals": {
+    "low-impact": "Far below their own average",
+    "negative-kd": "More deaths than a speedrun",
+    "last-in-team": "Last in the team",
+    "zero-damage-rounds": "Rounds without any damage",
+    "friendly-fire": "Friendly fire",
+    "flash-traitor": "Flashed the team",
+    "throw": "Threw a lead",
+    "elo-bleed": "Donated ELO",
+    "rank-gap": "Far below their rank",
+    "bad-streak": "Part of a bad streak"
   }
 }

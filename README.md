@@ -1,67 +1,59 @@
-# Payload Blank Template
+# Wall of Shame
 
-This template comes configured with the bare minimum to get started on anything you need.
+A site where we hang the worst CS2 matches of our friends on a wall. An editor adds a player with the Steam, Leetify and FACEIT profiles. The app pulls the recent matches, scores each one with a **Shame Score**, and decides whether the player earns a spot on the wall. Every player has a public case file with the worst matches as exhibits, badges and a verdict.
+
+Built with Next.js, Payload CMS (MongoDB), Tailwind CSS v4, next-intl (English and Serbian Latin) and RetroUI. Folder structure and internals are in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Quick start
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+```bash
+nvm use
+pnpm install
+cp .env.example .env        # then fill in the keys, see below
+docker compose up -d        # MongoDB on port 27018
+pnpm dev                    # http://localhost:3000
+```
 
-## Quick Start - local setup
+Open `http://localhost:3000/admin` and create the first admin user. Then, in another terminal:
 
-To spin up this template locally, follow these steps:
+```bash
+pnpm seed
+```
 
-### Clone
+The seed fills the editor content (site, home and wall texts, badges, quips) in both languages and creates the player, then syncs it from the providers. No match is ever invented: without API keys or with a private profile the player simply shows no evidence yet.
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+## Environment variables
 
-### Development
+| Variable               | Needed for                                                          |
+| ---------------------- | ------------------------------------------------------------------- |
+| `DATABASE_URL`         | MongoDB connection                                                  |
+| `PAYLOAD_SECRET`       | Payload secret                                                      |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph                                 |
+| `STEAM_API_KEY`        | Steam avatar, profile visibility and bans                           |
+| `LEETIFY_API_KEY`      | Optional. Leetify works without a key with stricter rate limits     |
+| `FACEIT_API_KEY`       | FACEIT matches (free key from developers.faceit.com)                |
+| `PREVIEW_SECRET`       | Admin live preview (draft mode). Without it the preview is disabled |
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+## How the verdict works
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+Every match gets a Shame Score from 0 to 100 from weighted signals (low impact, negative K/D, last in the team, friendly fire, flashing teammates, throwing a lead, ELO loss, and more). The weights and thresholds are in `src/lib/shame/config.ts`. Matches scoring 55 or more are exhibits. From the exhibits we rule:
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+| Verdict         | Rule                                  |
+| --------------- | ------------------------------------- |
+| `innocent`      | No exhibits                           |
+| `probation`     | 1-2 exhibits, or a rising shame trend |
+| `wall-material` | 3+ exhibits, or one exhibit above 85  |
+| `hall-of-shame` | 5 exhibits with an average above 80   |
 
-#### Docker (Optional)
+Players are re-analysed every few hours, after a profile change, and on demand with the **Re-analyse** button in the admin.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Tests
 
-To do so, follow these steps:
+```bash
+pnpm test:int   # unit tests for the engine and the provider normalisers, integration tests for the sync (needs MongoDB)
+pnpm test:e2e   # Playwright, needs `pnpm seed` first
+```
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+## Docker
 
-## How it works
-
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+`docker compose up -d` starts MongoDB only. The app runs with `pnpm dev` or `pnpm build && pnpm start`.

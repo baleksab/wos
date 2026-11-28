@@ -1,19 +1,96 @@
 @import "tailwindcss";
 
-/* Design tokens: colors, fonts, tracking and sizes come from here, not from one-off values. */
+/* Design tokens: colors, fonts, tracking, shadows and sizes come from here, not from one-off values.
+   Visual direction: a police case file. Manila paper, black ink, caution yellow, stamp red. */
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #0a0a0a;
-  --color-muted: #525252;
-  --color-accent: #1d4ed8;
+  --color-background: #f3ecd8;
+  --color-foreground: #111111;
+  --color-card: #fffdf5;
+  --color-card-foreground: #111111;
+  --color-muted: #e6dec4;
+  --color-muted-foreground: #4a4536;
+  --color-border: #111111;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #ffd60a;
+  --color-primary-hover: #ffe14d;
+  --color-primary-foreground: #111111;
+  --color-secondary: #1d3aff;
+  --color-secondary-hover: #3a54ff;
+  --color-secondary-foreground: #ffffff;
+  --color-destructive: #c1121f;
+  --color-destructive-foreground: #ffffff;
+  --color-accent: #fff0a6;
+  --color-accent-foreground: #111111;
+
+  /* Verdict stamps. Every pair keeps a contrast ratio above 4.5:1. */
+  --color-verdict-innocent: #0b6b36;
+  --color-verdict-probation: #8a4b00;
+  --color-verdict-wall: #c1121f;
+  --color-verdict-hall: #111111;
+
+  --font-head: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --tracking-stamp: 0.12em;
+
+  --shadow-sm: 2px 2px 0 0 #111111;
+  --shadow-md: 4px 4px 0 0 #111111;
+  --shadow-lg: 6px 6px 0 0 #111111;
+  --shadow-xl: 10px 10px 0 0 #111111;
+
+  --animate-stamp: stamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(2.4) rotate(-14deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(var(--stamp-rotation, -6deg));
+    }
+  }
 }
 
 @layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
   html {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* A faint grid, like the paper of a case file. */
+  body {
+    background-image:
+      linear-gradient(to right, rgb(17 17 17 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(17 17 17 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 }

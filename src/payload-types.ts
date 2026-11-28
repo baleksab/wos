@@ -69,7 +69,12 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    players: Player;
+    'player-matches': PlayerMatch;
+    'shame-badges': ShameBadge;
+    'shame-quips': ShameQuip;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -78,7 +83,12 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    players: PlayersSelect<false> | PlayersSelect<true>;
+    'player-matches': PlayerMatchesSelect<false> | PlayerMatchesSelect<true>;
+    'shame-badges': ShameBadgesSelect<false> | ShameBadgesSelect<true>;
+    'shame-quips': ShameQuipsSelect<false> | ShameQuipsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -86,16 +96,33 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'sr-Latn') | ('en' | 'sr-Latn')[];
+  globals: {
+    site: Site;
+    'home-page': HomePage;
+    'wall-page': WallPage;
+    'payload-jobs-stats': PayloadJobsStat;
+  };
+  globalsSelect: {
+    site: SiteSelect<false> | SiteSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'wall-page': WallPageSelect<false> | WallPageSelect<true>;
+    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
+  };
+  locale: 'en' | 'sr-Latn';
   widgets: {
     collections: CollectionsWidget;
   };
   user: User;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      'sync-player': TaskSyncPlayer;
+      'sync-all-players': TaskSyncAllPlayers;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -164,6 +191,188 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "players".
+ */
+export interface Player {
+  id: string;
+  nickname: string;
+  /**
+   * Generated from the nickname. Used in the URL.
+   */
+  slug?: string | null;
+  /**
+   * Optional override. Falls back to the Steam avatar.
+   */
+  avatar?: (string | null) | Media;
+  steamId64: string;
+  leetifyEnabled?: boolean | null;
+  /**
+   * Leave empty to use the Steam ID above.
+   */
+  leetifyProfile?: string | null;
+  faceitNickname?: string | null;
+  /**
+   * Gameplay jokes only, never the person.
+   */
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  featured?: boolean | null;
+  verdict?: ('innocent' | 'probation' | 'wall-material' | 'hall-of-shame') | null;
+  shameIndex?: number | null;
+  badges?: (string | ShameBadge)[] | null;
+  stats?: {
+    matchesAnalysed?: number | null;
+    exhibitCount?: number | null;
+    worstScore?: number | null;
+    trend?: number | null;
+    lastSyncedAt?: string | null;
+  };
+  steam?: {
+    displayName?: string | null;
+    avatarUrl?: string | null;
+    profileUrl?: string | null;
+    vacBanned?: boolean | null;
+    gameBanned?: boolean | null;
+  };
+  /**
+   * Why a profile is empty: the status of the last sync per provider.
+   */
+  sources?: {
+    faceit?: {
+      status?: ('ok' | 'not-found' | 'private' | 'rate-limited' | 'error') | null;
+      lastError?: string | null;
+    };
+    leetify?: {
+      status?: ('ok' | 'not-found' | 'private' | 'rate-limited' | 'error') | null;
+      lastError?: string | null;
+    };
+    steam?: {
+      status?: ('ok' | 'not-found' | 'private' | 'rate-limited' | 'error') | null;
+      lastError?: string | null;
+    };
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shame-badges".
+ */
+export interface ShameBadge {
+  id: string;
+  key:
+    | 'tourist'
+    | 'friendly-fire-enjoyer'
+    | 'flash-grenade-terrorist'
+    | 'anchor'
+    | 'choke-artist'
+    | 'elo-philanthropist'
+    | 'bot-impersonator'
+    | 'clean-record';
+  name: string;
+  description: string;
+  roast: string;
+  /**
+   * Shown when there is no icon.
+   */
+  emoji?: string | null;
+  icon?: (string | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "player-matches".
+ */
+export interface PlayerMatch {
+  id: string;
+  player: string | Player;
+  provider: 'faceit' | 'leetify' | 'steam';
+  externalId: string;
+  playedAt: string;
+  /**
+   * Off when the provider hides the date, so only the order of the matches is known.
+   */
+  dateKnown?: boolean | null;
+  map?: string | null;
+  result?: ('win' | 'loss' | 'draw') | null;
+  roundsFor?: number | null;
+  roundsAgainst?: number | null;
+  roundsPlayed?: number | null;
+  halftimeLead?: number | null;
+  kills?: number | null;
+  deaths?: number | null;
+  assists?: number | null;
+  adr?: number | null;
+  headshotPct?: number | null;
+  kast?: number | null;
+  leetifyRating?: number | null;
+  utilityDamage?: number | null;
+  teamDamage?: number | null;
+  teammatesFlashed?: number | null;
+  enemiesFlashed?: number | null;
+  zeroDamageRounds?: number | null;
+  eloDelta?: number | null;
+  rankNorm?: number | null;
+  teamRank?: number | null;
+  shameScore?: number | null;
+  signals?:
+    | {
+        key: string;
+        value: number;
+        weight: number;
+        id?: string | null;
+      }[]
+    | null;
+  isExhibit?: boolean | null;
+  /**
+   * Set when the same game was already counted from another provider.
+   */
+  mergedInto?: (string | null) | PlayerMatch;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shame-quips".
+ */
+export interface ShameQuip {
+  id: string;
+  trigger:
+    | 'verdict:innocent'
+    | 'verdict:probation'
+    | 'verdict:wall-material'
+    | 'verdict:hall-of-shame'
+    | 'exhibit:low-impact'
+    | 'exhibit:negative-kd'
+    | 'exhibit:last-in-team'
+    | 'exhibit:zero-damage-rounds'
+    | 'exhibit:friendly-fire'
+    | 'exhibit:flash-traitor'
+    | 'exhibit:throw'
+    | 'exhibit:elo-bleed'
+    | 'exhibit:rank-gap'
+    | 'exhibit:bad-streak';
+  text: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -181,6 +390,107 @@ export interface PayloadKv {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: string;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'sync-player' | 'sync-all-players';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'sync-player' | 'sync-all-players') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
@@ -193,6 +503,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'players';
+        value: string | Player;
+      } | null)
+    | ({
+        relationTo: 'player-matches';
+        value: string | PlayerMatch;
+      } | null)
+    | ({
+        relationTo: 'shame-badges';
+        value: string | ShameBadge;
+      } | null)
+    | ({
+        relationTo: 'shame-quips';
+        value: string | ShameQuip;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -279,11 +605,173 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "players_select".
+ */
+export interface PlayersSelect<T extends boolean = true> {
+  nickname?: T;
+  slug?: T;
+  avatar?: T;
+  steamId64?: T;
+  leetifyEnabled?: T;
+  leetifyProfile?: T;
+  faceitNickname?: T;
+  bio?: T;
+  featured?: T;
+  verdict?: T;
+  shameIndex?: T;
+  badges?: T;
+  stats?:
+    | T
+    | {
+        matchesAnalysed?: T;
+        exhibitCount?: T;
+        worstScore?: T;
+        trend?: T;
+        lastSyncedAt?: T;
+      };
+  steam?:
+    | T
+    | {
+        displayName?: T;
+        avatarUrl?: T;
+        profileUrl?: T;
+        vacBanned?: T;
+        gameBanned?: T;
+      };
+  sources?:
+    | T
+    | {
+        faceit?:
+          | T
+          | {
+              status?: T;
+              lastError?: T;
+            };
+        leetify?:
+          | T
+          | {
+              status?: T;
+              lastError?: T;
+            };
+        steam?:
+          | T
+          | {
+              status?: T;
+              lastError?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "player-matches_select".
+ */
+export interface PlayerMatchesSelect<T extends boolean = true> {
+  player?: T;
+  provider?: T;
+  externalId?: T;
+  playedAt?: T;
+  dateKnown?: T;
+  map?: T;
+  result?: T;
+  roundsFor?: T;
+  roundsAgainst?: T;
+  roundsPlayed?: T;
+  halftimeLead?: T;
+  kills?: T;
+  deaths?: T;
+  assists?: T;
+  adr?: T;
+  headshotPct?: T;
+  kast?: T;
+  leetifyRating?: T;
+  utilityDamage?: T;
+  teamDamage?: T;
+  teammatesFlashed?: T;
+  enemiesFlashed?: T;
+  zeroDamageRounds?: T;
+  eloDelta?: T;
+  rankNorm?: T;
+  teamRank?: T;
+  shameScore?: T;
+  signals?:
+    | T
+    | {
+        key?: T;
+        value?: T;
+        weight?: T;
+        id?: T;
+      };
+  isExhibit?: T;
+  mergedInto?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shame-badges_select".
+ */
+export interface ShameBadgesSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  description?: T;
+  roast?: T;
+  emoji?: T;
+  icon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shame-quips_select".
+ */
+export interface ShameQuipsSelect<T extends boolean = true> {
+  trigger?: T;
+  text?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  meta?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -319,6 +807,232 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site".
+ */
+export interface Site {
+  id: string;
+  siteName: string;
+  tagline: string;
+  /**
+   * The fairness note: the roasts target gameplay only, never the person.
+   */
+  footerNote: string;
+  seo?: {
+    /**
+     * Shown in search results and browser tabs.
+     */
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: string;
+  heading: string;
+  intro: string;
+  ctaLabel: string;
+  stepsHeading: string;
+  steps?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  seo?: {
+    /**
+     * Shown in search results and browser tabs.
+     */
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "wall-page".
+ */
+export interface WallPage {
+  id: string;
+  heading: string;
+  intro: string;
+  emptyState: string;
+  acquittedHeading: string;
+  acquittedIntro: string;
+  privateHeading: string;
+  privateText: string;
+  noExhibitsText: string;
+  verdicts: {
+    innocent: {
+      name: string;
+      description: string;
+    };
+    probation: {
+      name: string;
+      description: string;
+    };
+    'wall-material': {
+      name: string;
+      description: string;
+    };
+    'hall-of-shame': {
+      name: string;
+      description: string;
+    };
+  };
+  seo?: {
+    /**
+     * Shown in search results and browser tabs.
+     */
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats".
+ */
+export interface PayloadJobsStat {
+  id: string;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site_select".
+ */
+export interface SiteSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  footerNote?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  ctaLabel?: T;
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "wall-page_select".
+ */
+export interface WallPageSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  emptyState?: T;
+  acquittedHeading?: T;
+  acquittedIntro?: T;
+  privateHeading?: T;
+  privateText?: T;
+  noExhibitsText?: T;
+  verdicts?:
+    | T
+    | {
+        innocent?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+            };
+        probation?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+            };
+        'wall-material'?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+            };
+        'hall-of-shame'?:
+          | T
+          | {
+              name?: T;
+              description?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats_select".
+ */
+export interface PayloadJobsStatsSelect<T extends boolean = true> {
+  stats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -326,6 +1040,24 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSync-player".
+ */
+export interface TaskSyncPlayer {
+  input: {
+    playerId: string;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSync-all-players".
+ */
+export interface TaskSyncAllPlayers {
+  input?: unknown;
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

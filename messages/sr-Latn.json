@@ -1,11 +1,88 @@
 {
   "Common": {
     "skipToContent": "Pređi na sadržaj",
-    "lastUpdated": "Poslednje ažuriranje"
+    "lastUpdated": "Poslednje ažuriranje",
+    "language": "Jezik",
+    "backToWall": "Nazad na zid"
   },
   "Navigation": {
     "mainLabel": "Glavna navigacija",
-    "openMenu": "Otvori meni",
-    "closeMenu": "Zatvori meni"
+    "home": "Početna",
+    "wall": "Zid",
+    "switchTo": "Promeni jezik na {language}"
+  },
+  "Footer": {
+    "label": "Podnožje sajta",
+    "adminLink": "Prijava za urednike"
+  },
+  "Wall": {
+    "filterLabel": "Filter po presudi",
+    "filterAll": "Svi",
+    "shameIndex": "Indeks sramote",
+    "worstScore": "Najgori skor",
+    "exhibitCount": "Dokazi",
+    "openCase": "Otvori dosije",
+    "topBadge": "Glavni prekršaj",
+    "noPlayers": "Ovde još nema igrača."
+  },
+  "Case": {
+    "caseFile": "Dosije",
+    "chargeSheet": "Optužnica",
+    "shameIndex": "Indeks sramote",
+    "outOf": "od 100",
+    "exhibit": "Dokaz {letter}",
+    "shameScore": "Skor sramote",
+    "why": "Zašto je ovo sramota",
+    "badges": "Prekršaji u dosijeu",
+    "trend": "Trend sramote",
+    "exhibits": "Dokazi",
+    "profiles": "Profili",
+    "steam": "Steam",
+    "leetify": "Leetify",
+    "faceit": "FACEIT",
+    "lastSynced": "Poslednja sinhronizacija",
+    "matchesAnalysed": "Analizirano mečeva",
+    "never": "Nikad",
+    "bans": "Banovi",
+    "vacBan": "VAC ban",
+    "gameBan": "Ban u igri",
+    "noBans": "Čisto",
+    "kd": "K/D",
+    "adr": "ADR",
+    "kills": "Kilovi",
+    "deaths": "Smrti",
+    "rounds": "Rundi",
+    "map": "Mapa",
+    "played": "Odigrano",
+    "result": "Ishod",
+    "win": "Pobeda",
+    "loss": "Poraz",
+    "draw": "Nerešeno",
+    "sources": "Izvori podataka",
+    "trendRising": "Ide nagore: poslednjih 10 mečeva ima {value} poena veći skor nego prethodnih 10.",
+    "trendFalling": "Ide nadole: poslednjih 10 mečeva ima {value} poena manji skor nego prethodnih 10.",
+    "trendFlat": "Još nema jasnog trenda.",
+    "trendAlt": "Skor sramote poslednjih {count} mečeva, od najstarijeg do najnovijeg",
+    "sourceStatus": "{provider}: {status}"
+  },
+  "Status": {
+    "ok": "U redu",
+    "not-found": "Nije pronađen",
+    "private": "Privatan",
+    "rate-limited": "Ograničen broj zahteva",
+    "error": "Greška",
+    "none": "Još nije sinhronizovano"
+  },
+  "Signals": {
+    "low-impact": "Daleko ispod sopstvenog proseka",
+    "negative-kd": "Više smrti nego u speedrunu",
+    "last-in-team": "Poslednji u timu",
+    "zero-damage-rounds": "Runde bez ijednog damage-a",
+    "friendly-fire": "Friendly fire",
+    "flash-traitor": "Zaslepio svoj tim",
+    "throw": "Prosuo prednost",
+    "elo-bleed": "Poklonio ELO",
+    "rank-gap": "Daleko ispod svog ranka",
+    "bad-streak": "Deo loše serije"
   }
 }
