@@ -1,5 +1,7 @@
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { en } from "@payloadcms/translations/languages/en";
+import { rsLatin } from "@payloadcms/translations/languages/rsLatin";
 import path from "path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
@@ -20,6 +22,10 @@ export default buildConfig({
   },
   collections: [Users, Media],
   editor: lexicalEditor(),
+  i18n: {
+    fallbackLanguage: "en",
+    supportedLanguages: { en, "rs-latin": rsLatin },
+  },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),

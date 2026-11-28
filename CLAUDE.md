@@ -6,8 +6,8 @@ Instructions for working on this project.
 
 - Next.js 16 (App Router)
 - TypeScript
-- Tailwind CSS v4
-- `next-intl` for strictly typed translations (Serbian, `sr-Latn`, no locale prefix in URLs)
+- Tailwind CSS v4 (always use Tailwind for styling: utility classes in markup, tokens in `globals.css`, no custom CSS files or inline styles)
+- `next-intl` for strictly typed translations (English `en` is the main language without a URL prefix, Serbian `sr-Latn` lives under `/sr-Latn`)
 
 - Payload CMS with MongoDB: all site content (texts, images, alt texts, SEO data, business data) is edited in the admin panel and read straight from Payload with the local API (`getPayload`, through the getters in `src/lib/cms.ts`). Editors can change content only, not the layout and not the list of pages.
 - Always the latest stable Payload together with the latest stable Next.js version it supports.
@@ -21,11 +21,12 @@ Concrete commands, folder structure and versions are described in `ARCHITECTURE.
 
 - Every `.md` file is written in English, including this one, `ARCHITECTURE.md`, `README.md` and the plans.
 - All code is written in English: identifiers, comments, strings in config, commit messages and PR descriptions.
-- The exception is the admin panel: its interface and the labels and descriptions of the Payload fields are in Serbian (Latin), because the editors are Serbian speakers. Field names (`name`) stay in English.
+- The exception is the admin panel: the labels and descriptions of the Payload fields are provided in both English and Serbian (Latin), because the editors are Serbian speakers. Field names (`name`) stay in English.
 
 ## User-facing text
 
-- No hardcoded user-facing strings in the frontend. Site content (everything an editor may want to change) lives in Payload globals. Only interface microcopy that is not content (skip link, `aria-label`s, the "last updated" label) lives in `messages/` and is read through `next-intl`.
+- No hardcoded user-facing strings in the frontend. Site content (everything an editor may want to change) lives in Payload globals. Only interface microcopy that is not content (skip link, `aria-label`s, the "last updated" label) lives in `messages/<locale>.json` and is read through `next-intl` (routing and config in `src/i18n/`, `src/proxy.ts` handles locale detection, types come from `messages/en.json` through `src/global.d.ts`, so unknown keys fail `tsc`). Every key must exist in both `en.json` and `sr-Latn.json`. Frontend routes live under `src/app/(frontend)/[locale]/`.
+- The Payload admin supports `en` (fallback) and the built-in `rs-latin` translations (`i18n` in `src/payload.config.ts`).
 - Content for a new page or section is added as a Payload global with fixed fields, never as a free-form block that lets editors change the layout. Every new global uses `createPageGlobal` so it gets drafts, the live preview and revalidation.
 - Every new image gets its `alt` from the media document, never from a hardcoded string.
 
@@ -37,7 +38,7 @@ Every page and component must be SEO-friendly, accessible and compliant with web
 - Accessibility (WCAG 2.2 AA): full keyboard operability, visible focus styles, a skip link, ARIA only where native semantics are not enough (`aria-current`, `aria-expanded`, `aria-controls`, labels), meaningful `alt` text (empty `alt` for decorative images), sufficient color contrast, tap targets of at least 44px on touch layouts, and `prefers-reduced-motion` respected.
 - SEO: unique `title` and `description` per page through `generateMetadata`, canonical URLs, Open Graph metadata, `<html lang>`, crawlable links (no click handlers instead of links), `sitemap.xml` and `robots.txt`, structured data (JSON-LD) where it fits, and server-rendered content.
 - Performance and standards: responsive and mobile-first layouts, `next/image` with explicit dimensions (no layout shift), self-hosted fonts with `font-display: swap`, valid HTML, and no console errors.
-- Use Tailwind with theme tokens defined in `globals.css` (`@theme`): colors, fonts, tracking and sizes come from tokens, not from one-off hardcoded values.
+- Use Tailwind with theme tokens defined in `src/app/(frontend)/[locale]/globals.css` (`@theme`): colors, fonts, tracking and sizes come from tokens, not from one-off hardcoded values.
 
 ## Plans
 
